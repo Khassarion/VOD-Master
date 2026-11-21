@@ -75,7 +75,7 @@ export class OtherPlatformSyncPanel extends IVodSync {
         this.createPanel();
         this.createToggleBtn();
         this.setupMouseTracking();
-        this.closePanel(); // 기본값: 접힘
+        this.hideCompletely(); // 기본값: 완전히 숨김 (설정 로딩 전 깜빡임 방지)
     }
     
     createPanel() {

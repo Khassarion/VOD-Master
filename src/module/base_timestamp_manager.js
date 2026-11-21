@@ -34,7 +34,9 @@ export class TimestampManagerBase extends IVodSync {
             this.tooltipContainer.style.position = "fixed";
             this.tooltipContainer.style.bottom = "20px";
             this.tooltipContainer.style.right = "20px";
-            this.tooltipContainer.style.display = "flex";
+            // 탬퍼몽키 빌드는 enable()/disable()을 호출하는 설정 흐름이 없어 항상 보여야 하므로 flex 유지,
+            // 크롬 확장은 설정 확인 전 깜빡임을 막기 위해 none으로 시작하고 updateFeaturesState()의 enable()이 보여줌
+            this.tooltipContainer.style.display = (window.VODSync?.IS_TAMPER_MONKEY_SCRIPT === true) ? "flex" : "none";
             this.tooltipContainer.style.alignItems = "center";
             this.tooltipContainer.style.gap = "5px";
             this.tooltipContainer.style.zIndex = "1000";

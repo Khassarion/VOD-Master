@@ -22,7 +22,7 @@ export class RPNicknamePanel extends IVodSync{
         this.createToggleBtn();
         this.setupMouseTracking();
         this.startThemeMonitoring();
-        this.closePanel();
+        this.hideCompletely(); // 기본값: 완전히 숨김 (설정 로딩 전 깜빡임 방지)
         this.applyTheme(false); // 기본적으로 light 테마임
         await this.loadNicknames();
         await this.loadSelectedServer();
