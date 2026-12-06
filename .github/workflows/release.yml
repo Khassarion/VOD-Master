@@ -66,10 +66,10 @@ jobs:
             4. 우측 상단의 "개발자 모드"를 활성화합니다.
             5. "압축해제된 확장 프로그램을 로드합니다" 버튼을 클릭하고, 압축을 푼 폴더를 선택합니다.
         run: |
-          NOTES_PATH="doc/update_notification_${{ steps.version.outputs.tag }}.html"
+          VERSION="${{ steps.version.outputs.version }}"
           BODY="$INSTALL_GUIDE"
-          if [ -f "$NOTES_PATH" ]; then
-            BODY="$BODY"$'\n\n'"📄 업데이트 알림: https://khassarion.github.io/VOD-Master/doc/update_notification_${{ steps.version.outputs.tag }}.html"
+          if grep -qF "\"$VERSION\":" doc/update_notifications_data.js; then
+            BODY="$BODY"$'\n\n'"📄 업데이트 알림: https://khassarion.github.io/VOD-Master/doc/update_notification.html?v=$VERSION"
           fi
           {
             echo "body<<EOF"

@@ -303,7 +303,7 @@ function createAndShowUpdateModal(version, onClose) {
         modal.style.display = 'flex';
         
         // URL 파라미터로 업데이트 정보 전달
-        const iframeUrl = `https://khassarion.github.io/VOD-Master/doc/update_notification_v${version}.html`;
+        const iframeUrl = `https://khassarion.github.io/VOD-Master/doc/update_notification.html?v=${version}`;
         
         iframe.src = iframeUrl;
         

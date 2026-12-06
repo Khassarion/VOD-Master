@@ -145,8 +145,8 @@
         // 버전을 가져와서 iframe 설정
         getVersionFromManifest().then(version => {
             const iframe = document.getElementById('updateIframe');
-            // iframe.src = `https://khassarion.github.io/VOD-Master/doc/update_notification_v${version}.html`;
-            iframe.src = `update_notification_v${version}.html`;
+            // iframe.src = `https://khassarion.github.io/VOD-Master/doc/update_notification.html?v=${version}`;
+            iframe.src = `update_notification.html?v=${version}`;
             
             // iframe 로드 완료 후 기본 크기 설정 (postMessage로 실제 크기가 조절됨)
             iframe.onload = function() {

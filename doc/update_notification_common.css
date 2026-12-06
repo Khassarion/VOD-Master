@@ -23,6 +23,64 @@ body {
     box-sizing: border-box;
 }
 
+.version-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.version-nav-btn {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+    background: #fff;
+    color: #007bff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.version-nav-btn:hover {
+    background: #e7f1ff;
+}
+
+.version-title {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #007bff;
+    text-align: center;
+}
+
+.version-select-inline {
+    border: 1px solid #b3d4ff;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: inherit;
+    cursor: pointer;
+    padding: 1px 4px;
+}
+
+.version-select-inline:hover {
+    background: #e7f1ff;
+}
+
+.version-date {
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+    margin: -8px 0 15px;
+}
+
 .version-number {
     font-size: 20px;
     font-weight: 600;
@@ -123,6 +181,29 @@ ul.bug-fix-list {
     position: absolute;
     left: 0;
     font-size: 12px;
+}
+
+/* 업데이트 알림 본문에서 자주 쓰는 이미지/영상 배치. 자주 쓰이지 않는 한 번뿐인 레이아웃은 그대로 인라인 스타일로 둔다. */
+.notif-img {
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-top: 8px;
+}
+
+.preview-images-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.preview-images-row .preview-image {
+    flex: 1;
+    min-width: 0;
+    max-width: 50%;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
 .image-modal {

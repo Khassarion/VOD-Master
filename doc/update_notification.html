@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>업데이트 알림</title>
+    <link rel="stylesheet" href="update_notification_common.css">
+</head>
+<body>
+    <div class="update-container" id="updateContainer">
+        <div class="version-header">
+            <button type="button" id="prevVersionBtn" class="version-nav-btn" title="이전 버전 보기">◀</button>
+            <div class="version-title">
+                <select id="versionSelect" class="version-select-inline"></select> 주요 변경사항
+            </div>
+            <button type="button" id="nextVersionBtn" class="version-nav-btn" title="다음 버전 보기">▶</button>
+        </div>
+        <div class="version-date" id="versionDate"></div>
+        <div id="versionContent">
+            <ul class="changes-list" id="changesList"></ul>
+        </div>
+    </div>
+
+    <!-- 이미지 모달 -->
+    <div class="image-modal" id="imageModal" onclick="closeImageModal()">
+        <img id="modalImage" src="" alt="확대 이미지">
+    </div>
+
+    <script src="update_notifications_data.js"></script>
+    <script src="update_notification_render.js"></script>
+    <script>
+        // 버전별 내용은 update_notifications_data.js의 UPDATE_NOTIFICATIONS에서 가져온다.
+        // alias는 별도 공지 없이 이전 버전 내용을 그대로 보여주는 패치 버전(무한 참조 방지를 위해 seen으로 추적).
+        function resolveNotification(version, seen) {
+            seen = seen || {};
+            if (!version || seen[version]) return null;
+            seen[version] = true;
+            const table = window.UPDATE_NOTIFICATIONS || {};
+            const entry = table[version];
+            if (!entry) return null;
+            if (entry.alias) return resolveNotification(entry.alias, seen);
+            return entry;
+        }
+
+        // "1.5.7" < "1.5.7.1" 처럼 세그먼트 수가 달라도 숫자 기준으로 비교한다.
+        function compareVersions(a, b) {
+            const pa = a.split('.').map(Number);
+            const pb = b.split('.').map(Number);
+            const len = Math.max(pa.length, pb.length);
+            for (let i = 0; i < len; i++) {
+                const diff = (pa[i] || 0) - (pb[i] || 0);
+                if (diff !== 0) return diff;
+            }
+            return 0;
+        }
+
+        const versionList = Object.keys(window.UPDATE_NOTIFICATIONS || {}).sort(compareVersions);
+
+        const versionContentEl = document.getElementById('versionContent');
+        const versionDateEl = document.getElementById('versionDate');
+        const versionSelectEl = document.getElementById('versionSelect');
+        const prevBtn = document.getElementById('prevVersionBtn');
+        const nextBtn = document.getElementById('nextVersionBtn');
+
+        // 최신 버전이 위로 오도록 내림차순으로 보여준다 (탐색 순서 자체는 versionList의 오름차순 기준).
+        versionList.slice().reverse().forEach(function (v) {
+            const opt = document.createElement('option');
+            opt.value = v;
+            opt.textContent = 'v' + v;
+            versionSelectEl.appendChild(opt);
+        });
+
+        function renderVersion(version) {
+            history.replaceState(null, '', '?v=' + encodeURIComponent(version));
+
+            const entry = resolveNotification(version);
+            if (entry) {
+                versionContentEl.innerHTML = renderNotificationEntry(entry);
+            } else {
+                versionContentEl.innerHTML = '<ul class="changes-list"><li>이 버전의 업데이트 알림 내용이 아직 없습니다.</li></ul>';
+            }
+
+            // display:none 대신 visibility:hidden을 써서, 버튼이 사라져도 자리는 그대로 남아
+            // 가운데 제목이 좌우로 밀리지 않게 한다.
+            const index = versionList.indexOf(version);
+            prevBtn.style.visibility = index > 0 ? '' : 'hidden';
+            nextBtn.style.visibility = (index !== -1 && index < versionList.length - 1) ? '' : 'hidden';
+            versionSelectEl.value = version;
+
+            // date는 alias를 따라간 content가 아니라, 실제로 고른 그 버전 자체에 적힌 날짜를 보여준다
+            // (alias라도 내용은 같지만 배포일은 다를 수 있다).
+            const rawEntry = (window.UPDATE_NOTIFICATIONS || {})[version];
+            const date = rawEntry && rawEntry.date;
+            versionDateEl.textContent = date || '';
+            versionDateEl.style.display = date ? '' : 'none';
+
+            if (typeof sendSizeToParent === 'function') {
+                sendSizeToParent();
+                setTimeout(sendSizeToParent, 300);
+            }
+        }
+
+        prevBtn.addEventListener('click', function () {
+            const index = versionList.indexOf(versionSelectEl.value);
+            if (index > 0) renderVersion(versionList[index - 1]);
+        });
+        nextBtn.addEventListener('click', function () {
+            const index = versionList.indexOf(versionSelectEl.value);
+            if (index !== -1 && index < versionList.length - 1) renderVersion(versionList[index + 1]);
+        });
+        versionSelectEl.addEventListener('change', function () {
+            renderVersion(versionSelectEl.value);
+        });
+
+        const requestedVersion = new URLSearchParams(window.location.search).get('v') || versionList[versionList.length - 1];
+        renderVersion(requestedVersion);
+    </script>
+    <script src="update_notification_common.js"></script>
+</body>
+</html>

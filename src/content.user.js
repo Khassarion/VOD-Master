@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         VOD Master (SOOP)
 // @namespace    http://tampermonkey.net/
-// @version      1.8.2.1
+// @version      1.8.2.2
 // @description  SOOP 다시보기 타임스탬프 표시 및 다른 스트리머의 다시보기와 동기화
 // @author       Khassarion
 // @match        https://vod.sooplive.com/*
@@ -11851,7 +11851,7 @@ class SoopStatGraph extends IVodSync {
             const iframe = document.getElementById('updateIframe');
             if (modal && iframe) {
                 modal.style.display = 'flex';
-                iframe.src = 'https://khassarion.github.io/VOD-Master/doc/update_notification_v' + version + '.html';
+                iframe.src = 'https://khassarion.github.io/VOD-Master/doc/update_notification.html?v=' + version;
                 let closed = false;
                 const closeModal = function() {
                     if (closed) return;
